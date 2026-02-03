@@ -1,0 +1,186 @@
+\documentclass{problemset}
+
+\begin{document}
+
+\Title{Множества и отображения}{Fundamentals}{14.07.2025}
+
+\begin{p}[Zor1 1.2 №1.a]
+  Пусть $A$, $B$, $C$ --- множества. Докажите, что
+  \[ (A \subset C) \land (B \subset C) \iff (A \cup B) \subset C \]
+\end{p}
+\begin{s}
+  \begin{gather*}
+    \setdef{\frac{1}{2} \suchthat x}\\
+    (A \subset C) \land (B \subset C) \\
+    (\forall x : x \in A \implies x \in C) \land (\forall x : x \in B \implies x \in C) \\
+    \forall x : (x \in A \implies x \in C) \land (x \in B \implies x \in C) \\
+    \forall x : (x \in A) \lor (x \in B) \implies x \in C \\
+    \forall x : x \in A \cup B \implies x \in C \\
+    (A \cup B) \subset C
+  \end{gather*}
+\end{s}
+
+\begin{p}[Zor1 1.2 №1.b]
+  Пусть $A$, $B$, $C$ --- множества. Докажите, что
+  \[ (C \subset A) \land (C \subset B) \iff C \subset (A \cap B) \]
+\end{p}
+\begin{s}
+  \begin{gather*}
+    (C \subset A) \land (C \subset B) \\
+    (\forall x : x \in C \implies x \in A) \land (\forall x : x \in C \implies x \in B) \\
+    \forall x : (x \in C \implies x \in A) \land (x \in C \implies x \in B) \\
+    \forall x : x \in C \implies (x \in A) \land (x \in B) \\
+    \forall x : x \in C \implies x \in A \cap B \\
+    C \subset (A \cap B)
+  \end{gather*}
+\end{s}
+
+\begin{p}[Zor1 1.2 №6.b]
+Пусть $A$, $B$, $X$, $Y$ --- непустые множества. Докажите, что
+\[ (A \times B \subset X \times Y) \iff (A \subset X) \land (B \subset Y) \]
+\end{p}
+\begin{s}
+  Докажем, что $(A \subset X) \land (B \subset Y) \implies (A \times B \subset X \times Y)$.
+  Известно, что $\forall x : x \in A \implies x \in X$ и $\forall y : y \in B \implies y \in Y$. Из этого следует, что
+  \[ A \times B = \Set{ (x, y) \given x \in A \land y \in B } \subset \Set{ (x, y) \given x \in X \land y \in Y } = X \times Y \]
+
+  Теперь докажем, что $(A \times B \subset X \times Y) \implies (A \subset X)$. Будем доказывать от противного.
+  Допустим, что существуют такие непустые множества $A$, $B$, $X$ и $Y$, что $A \times B \subset X \times Y$, но $A \not\subset X$.
+  Из $A \not\subset X$ следует, что $\exists x' : x' \in A \land x' \not\in X$. Так как множество $B$
+  не пусто, то существует $y \in B$. По определению декартового произведения, $(x', y) \in A \times B$,
+  однако $(x', y) \not\in X \times Y$, потому что $x' \not\in X$. Мы пришли к противоречию.
+  Следовательно, таких множеств не существует, и утверждение верно.
+  Аналогично можно доказать, что $(A \times B \subset X \times Y) \implies (B \subset Y)$.
+\end{s}
+
+\begin{p}[Zor1 1.3 №1.a]
+  Пусть $X$, $Y$ --- непустые множества. $F \subset X \times Y$ и $G \subset Y \times X$ ---
+  отношения, для которых выполнены равенства
+  \[ G \circ F = \Delta_X, \quad F \circ G = \Delta_Y \]
+  Докажите, что они оба функциональны и задают взаимно обратные отображения множеств $X$ и $Y$
+  (если $R \subset A \times B$ --- отношение, то $A$ и $B$ --- области отправления и прибытия
+  соответственно).
+\end{p}
+\begin{s}
+  Рассмотрим отношение $F$. Для некоторого $x \in X$
+  \[ x \Delta_X x \iff x (G \circ F) x \iff \exists y \in Y : x F y \land y G x \]
+  Отсюда следует, что $\forall x \in X \; \exists y \in Y : x F y$, то есть отношение $F$ полно.
+  Теперь докажем, что $y$ существует только один. Будем доказывать от противного.
+  Предположим, что для некоторого $x \in X$ найдутся два разных образа
+  \[ x F y, \quad x F y', \quad y \neq y' \]
+  Очевидно, что $(x, x) \in \Delta_X = G \circ F$. Из этого следует, что
+  найдётся такой $m \in Y$, для которого
+  \[ x F m \land m G x \]
+  А значит, используя определения композиции и диагонали,
+  \begin{gather*}
+    (m G x \land x F y) \land (m G x \land x F y') \\
+    m (F \circ G) y \land m (F \circ G) y' \\
+    m \Delta_Y y \land m \Delta_Y y' \\
+    y \Delta_Y m \land m \Delta_Y y' \\
+    y \Delta_Y y'
+  \end{gather*} % TODO: fix spacing in relations
+  Но это противоречит определению диагонали, ведь $y \neq y'$. Следовательно,
+  найдётся только один $y$, и отношение $F$ функционально.
+  Аналогично можно доказать, что и отношение $G$ функционально.
+
+  Функциональным отношениям $F$ и $G$ можно сопоставить функции $f: X \to Y$ и $g: Y \to X$.
+  Покажем, что $g \circ f = \Id_X$. Возьмём $x \in X$ и $y = f(x)$. Так как $G \circ F = \Delta_X$, то
+  \[ x  \Delta_X x \iff x (G \circ F) x \iff \exists y' \in Y : x F y' \land y' G x \]
+  Отсюда выберем любой $y'$. Отношение $F$ функционально, поэтому $y' = y$.
+  Несложно видеть, что $y$ связан с $x$ отношением $G$. Значит, по определению $g$,
+  \[ x = g(y) = g(f(x)) = \Id_X(x) \]
+  Следовательно, $g \circ f = \Id_X$. Таким же образом можно доказать, что $f \circ g = \Id_Y$.
+\end{s}
+
+\begin{p}[Zor1 1.3 №1.b]
+  Пусть $R$ --- отношение на $X$. Доказать, что транзитивность $R$ равносильна тому, что
+  $R \circ R \subset R$.
+\end{p}
+\begin{s}
+  \begin{gather*}
+    \forall a, b, c \in X : a R b R c \implies a R c \\
+    \forall a, c \in X : (\exists b \in X : a R b R c) \implies a R c \\
+    \forall (a, c) \in X^2 : a (R \circ R) c \implies a R c \\
+    R \circ R \subset R
+  \end{gather*}
+\end{s}
+
+% TODO: проверить
+\begin{p}[Zor1 1.3 №6.a]
+  Покажите, что, в отличие от единственного обратного отображения, может существовать
+  \emph{несколько} односторонних обратных отображений.
+\end{p}
+\begin{s}
+  Пусть $X$ и $Y$ --- множества.
+  \[ X = \Set{1, 2, 3}, \quad Y = \Set{1, 2} \]
+  Определим отображения $f: X \to Y$, $f': X \to Y$, $g: Y \to X$ и $g': Y \to X$.
+  \begin{gather*}
+    f(1) = f(3) = 1, \quad f(2) = 2 \\
+    f'(1) = 1, \quad f'(2) = f'(3) = 2 \\
+    g(1) = 1, \quad g(2) = 2 \\
+    g'(1) = 3, \quad g'(2) = 2
+  \end{gather*}
+  С одной стороны, $g \neq g'$, а с другой
+  \[ f \circ g = \Id_Y = f \circ g' \]
+  То есть существует два различных правых обратных отображения.
+  Таким же образом можно показать, что
+  \begin{gather*}
+    f \circ g = \Id_Y = f' \circ g \\
+    f \neq f'
+  \end{gather*}
+  Иначе говоря, существует два различных левых обратных отображения.
+\end{s}
+
+\begin{p}[Zor1 1.3 №6.d]
+  Проверьте, что отображение $f: X \times Y \to Y \times X$, задаваемое соответствием
+  $(x, y) \mapsto (y, x)$, биективно.
+\end{p}
+\begin{s}
+  Если $X \times Y = \emptyset$, то утверждение очевидно. Иначе, покажем, что $f$ --- инъекция.
+  \[ (x, y) \neq (x', y') \implies (y, x) \neq (y', x') \implies f((x, y)) \neq f((x', y')) \]
+  Теперь покажем, что $f$ --- сюръекция. Выберем $(y, x) \in Y \times X$. Для этой пары можно показать, что
+  \[ f((x, y)) = (y, x) \]
+  Следовательно, $f$ --- сюръекция.
+\end{s}
+
+\begin{p}[Zor1 1.3 №9.a]
+  Пусть $X$ --- множество, $f: X \to X$ --- отображение. Множество $S \subset X$ называется
+  \emph{устойчивым} относительно отображения $f$, если $\img_S f \subset S$.
+  Опишите множества, устойчивые относительно сдвига плоскости на фиксированный
+  лежащий в ней вектор.
+\end{p}
+\begin{s} % TODO: x + y \in S vs (x+y) \in S
+  Пусть $f: \RR^2 \to \RR^2$ --- сдвиг плоскости, определённый соответствием
+  \[ f(x) = x + v, \quad v \in \RR^2 \]
+  Покажем, что множество $S \subset \RR^2$ устойчиво относительно сдвига $f$
+  тогда и только тогда, когда
+  \[ \forall x : x \in S \implies (x + v) \in S \]
+  Рассмотрим образ сдвига $f$. По определению образа отображения
+  \[ \img_S f = \Set{ f(x) \given x \in S } = \Set{ x + v \given x \in S } \]
+  Далее, используя замену $x' = x + v$, получаем
+  \[ \img_S f = \Set{ x' \given (x' - v) \in S } \]
+  Теперь перезапишем условие устойчивости множества $S$
+  \[ \img_S f \subset S \iff \Set{ x' \given (x' - v) \in S } \subset S \iff (\forall x' : (x' - v) \in S \implies x' \in S)  \]
+  Производим обратную замену $x = x' - v$ и получаем, что
+  \[ \forall x : x \in S \implies (x + v) \in S \]
+\end{s}
+
+\begin{p}[Zor1 1.3 №9.c]
+  Точка $p \in X$ называется \emph{неподвижной точкой} отображения $f: X \to X$, если
+  $f(p) = p$. Проверьте, что любая композиция сдвига, вращения, гомотетии
+  плоскости имеет неподвижную точку, если коэффициент гомотетии меньше единицы.
+\end{p}
+\begin{s}
+  Пусть $f: \RR^2 \to \RR^2$ --- отображение, определённое как
+  \[ f = h \circ r \circ t \]
+  где $t$ --- сдвиг, $r$ --- поворот вокруг фиксированной точки, $h$ --- гомотетия с
+  коэффициентом $\alpha \in (0, 1)$.
+
+  Покажем, что для любого $x \in \RR^2$ предел $\lim_{n \to \infty} f^n(x)$ существует,
+  а его значение и является неподвижной точкой $f$. Рассмотрим выражение
+  $d(f(x), f(y))$, где $x, y$ --- точки, $d$ --- Евклидова метрика на $\RR^2$.
+  Зная, что $r$ и $t$ --- движения плоскости, получаем
+  \[ d(f(x), f(y)) = d(h(x), h(y)) = \alpha d(x, y) < d(x, y) \]
+\end{s}
+
+\end{document}
