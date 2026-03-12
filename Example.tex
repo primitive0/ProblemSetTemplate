@@ -1,0 +1,118 @@
+\documentclass{problemset}
+
+\begin{document}
+
+\Title{Какие-то задачи}{Самообразование}{12.03.2026}
+
+\begin{p}
+  Вычислите интеграл
+  \[
+    \iint\limits_{x^2 + y^2 \le 1} (x^2 + y^2)\,dx\,dy
+  \]
+\end{p}
+\begin{s}
+  Область интегрирования есть единичный круг, поэтому удобно перейти к полярным координатам:
+  \[
+    x = r\cos\varphi,\qquad y = r\sin\varphi,\qquad dx\,dy = r\,dr\,d\varphi
+  \]
+  При этом
+  \[
+    x^2 + y^2 = r^2
+  \]
+  а границы принимают вид
+  \[
+    0 \le r \le 1,\qquad 0 \le \varphi \le 2\pi
+  \]
+  Следовательно,
+  \begin{align*}
+    \iint\limits_{x^2 + y^2 \le 1} (x^2 + y^2)\,dx\,dy
+    &= \int_0^{2\pi}\int_0^1 r^2 \cdot r\,dr\,d\varphi \\
+    &= \int_0^{2\pi}\int_0^1 r^3\,dr\,d\varphi \\
+    &= \int_0^{2\pi}\left( \frac{r^4}{4}\Big|_0^1 \right)d\varphi \\
+    &= \int_0^{2\pi}\frac{1}{4}\,d\varphi \\
+    &= \frac{1}{4}\varphi\Big|_0^{2\pi} \\
+    &= \frac{\pi}{2}
+  \end{align*}
+\end{s}
+
+\begin{p}[SomeBook42 №2026]
+  Докажите, что
+  \[
+    \mathbb{Z}/(n)\otimes_{\mathbb{Z}}\mathbb{Z}/(m)\cong \mathbb{Z}/(\gcd(n,m))
+  \]
+\end{p}
+\begin{s}
+  Рассмотрим точную последовательность
+  \[
+    \mathbb{Z}\xrightarrow{\cdot n}\mathbb{Z}\to \mathbb{Z}/(n)\to 0
+  \]
+  и отензорим её с $\mathbb{Z}/(m)$ над $\mathbb{Z}$. Получаем точную последовательность
+  \[
+    \mathbb{Z}\otimes\mathbb{Z}/(m)
+    \xrightarrow{\cdot n \otimes \mathrm{id}}
+    \mathbb{Z}\otimes\mathbb{Z}/(m)
+    \to
+    \mathbb{Z}/(n)\otimes\mathbb{Z}/(m)
+    \to 0
+  \]
+  Так как
+  \[
+    \mathbb{Z}\otimes\mathbb{Z}/(m)\cong \mathbb{Z}/(m),
+  \]
+  эта последовательность принимает вид
+  \[
+    \mathbb{Z}/(m)\xrightarrow{\cdot n}\mathbb{Z}/(m)\to
+    \mathbb{Z}/(n)\otimes\mathbb{Z}/(m)\to 0
+  \]
+  Следовательно,
+  \[
+    \mathbb{Z}/(n)\otimes\mathbb{Z}/(m)
+    \cong
+    \operatorname{coker}\bigl(\mathbb{Z}/(m)\xrightarrow{\cdot n}\mathbb{Z}/(m)\bigr)
+    =
+    \frac{\mathbb{Z}/(m)}{n(\mathbb{Z}/(m))}
+  \]
+
+  Теперь найдём образ отображения умножения на $n$ в группе $\mathbb{Z}/(m)$.
+  Этот образ есть подгруппа, порождённая классом $\overline{n}$:
+  \[
+    n(\mathbb{Z}/(m))=\langle \overline{n}\rangle
+  \]
+  Порядок элемента $\overline{n}$ в $\mathbb{Z}/(m)$ равен
+  \[
+    \frac{m}{\gcd(n,m)},
+  \]
+  поэтому
+  \[
+    \bigl|\langle \overline{n}\rangle\bigr|=\frac{m}{\gcd(n,m)}
+  \]
+  и, значит,
+  \[
+    \left|
+      \frac{\mathbb{Z}/(m)}{n(\mathbb{Z}/(m))}
+    \right|
+    =
+    \frac{m}{m/\gcd(n,m)}
+    =
+    \gcd(n,m)
+  \]
+  Так как факторгруппа циклической группы $\mathbb{Z}/(m)$ снова циклическая, получаем
+  \[
+    \frac{\mathbb{Z}/(m)}{n(\mathbb{Z}/(m))}
+    \cong
+    \mathbb{Z}/(\gcd(n,m))
+  \]
+  Следовательно,
+  \[
+    \mathbb{Z}/(n)\otimes\mathbb{Z}/(m)\cong \mathbb{Z}/(\gcd(n,m))
+  \]
+\end{s}
+
+\begin{p}
+  Я не ручаюсь за решения здесь, ведь они были написаны ChatGPT.
+\end{p}
+\begin{s}
+  Данное упражнение оставляется в качестве домашнего задания читателю.
+\end{s}
+
+\end{document}
