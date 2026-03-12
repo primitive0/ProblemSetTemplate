@@ -29,7 +29,9 @@
 \newcommand{\img}{\operatorname{im}}
 \newcommand{\Id}{\operatorname{id}}
 \newcommand{\RR}{\mathbb{R}}
-\renewcommand*{\qedsymbol}{$\QED$}
+\renewcommand{\gcd}{\operatorname{НОД}}
+\newcommand{\lcm}{\operatorname{НОК}}
+\renewcommand{\qedsymbol}{$\QED$}
 
 % TODO: remove this command
 \newcommand\SetSymbol[1][]{\nonscript\:#1\vert\allowbreak\nonscript\:\mathopen{}}
