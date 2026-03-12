@@ -15,8 +15,15 @@
 \RequirePackage{mathtools}
 \RequirePackage{amsthm}
 \RequirePackage[english,russian]{babel}
-\RequirePackage[default,varnothing]{fontsetup}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
 \RequirePackage{graphicx}
+\RequirePackage{tcolorbox}
+
+\setmainfont{Libertinus Serif}
+\setmathfont{Libertinus Math}
+\setsansfont{Libertinus Sans}
+\setmonofont{Libertinus Mono}
 
 
 \newcommand{\img}{\operatorname{im}}
@@ -37,21 +44,28 @@
 }
 
 
-\newtheoremstyle{problemthm}
-  {\topsep}
-  {\topsep}
-  {}
-  {}
-  {\bfseries}
-  {.}
-  { }
-  {\thmname{#1}\thmnumber{ #2}{\thmnote{ (#3)}}}
-\theoremstyle{problemthm}
-\newtheorem{p}{Задача}
+\newcounter{problem}
+\definecolor{problemframe}{HTML}{1F4E79}
+\definecolor{problemback}{HTML}{F7FAFC}
+\definecolor{problemtitle}{HTML}{1F4E79}
+\newenvironment{p}[1][]{
+  \stepcounter{problem}
+  \begin{tcolorbox}[
+    colback=problemback,
+    colframe=problemframe,
+    colbacktitle=problemtitle,
+    coltitle=white,
+    title={Задача \theproblem\if\relax\detokenize{#1}\relax\else\ (#1)\fi},
+  ]
+}{
+  \end{tcolorbox}
+}
 
-\newenvironment{s}
-  {\begin{proof}[\textnormal{\textbf{Решение.}}]}
-  {\end{proof}}
+\newenvironment{s}{
+  \begin{proof}[\textnormal{\textbf{Решение.}}]
+}{
+  \end{proof}
+}
 
 
 \newcommand{\Title}[3]{
