@@ -15,15 +15,9 @@
 \RequirePackage{mathtools}
 \RequirePackage{amsthm}
 \RequirePackage[english,russian]{babel}
-\RequirePackage{fontspec}
-\RequirePackage{unicode-math}
+\RequirePackage[default,varnothing]{fontsetup}
 \RequirePackage{graphicx}
 \RequirePackage{tcolorbox}
-
-\setmainfont{Libertinus Serif}
-\setmathfont{Libertinus Math}
-\setsansfont{Libertinus Sans}
-\setmonofont{Libertinus Mono}
 
 
 \newcommand{\img}{\operatorname{im}}
