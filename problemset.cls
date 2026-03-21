@@ -29,6 +29,9 @@
 \renewcommand{\gcd}{\operatorname{НОД}}
 \newcommand{\lcm}{\operatorname{НОК}}
 \renewcommand{\qedsymbol}{$\QED$}
+\renewcommand{\pod}[1]{
+  \allowbreak\mkern8mu (#1)
+}
 
 % TODO: remove this command
 \newcommand\SetSymbol[1][]{\nonscript\:#1\vert\allowbreak\nonscript\:\mathopen{}}
