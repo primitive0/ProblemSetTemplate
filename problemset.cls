@@ -21,7 +21,10 @@
 
 
 \newcommand{\img}{\operatorname{im}}
-\newcommand{\Id}{\operatorname{id}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\RR}{\mathbb{R}}
 \renewcommand{\gcd}{\operatorname{НОД}}
 \newcommand{\lcm}{\operatorname{НОК}}
