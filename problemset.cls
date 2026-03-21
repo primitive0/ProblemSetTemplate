@@ -47,11 +47,12 @@
 \newenvironment{p}[1][]{
   \stepcounter{problem}
   \begin{tcolorbox}[
+    before skip=45pt,
     colback=problemback,
     colframe=problemframe,
     colbacktitle=problemtitle,
     coltitle=white,
-    title={Задача \theproblem\if\relax\detokenize{#1}\relax\else\ (#1)\fi},
+    title={Задача \theproblem\if\relax\detokenize{#1}\relax\else\ (#1)\fi\vphantom{()}},
   ]
 }{
   \end{tcolorbox}
