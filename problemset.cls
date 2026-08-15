@@ -33,11 +33,6 @@
   \allowbreak\mkern8mu (#1)
 }
 
-% TODO: remove this command
-\newcommand\SetSymbol[1][]{\nonscript\:#1\vert\allowbreak\nonscript\:\mathopen{}}
-\providecommand\given{}
-\DeclarePairedDelimiterX\Set[1]\{\}{\renewcommand\given{\SetSymbol[\delimsize]}#1}
-
 \newcommand*{\setdef}[1]{
   \begingroup
     \def\suchthat{\mathrel{}\middle|\mathrel{}}
