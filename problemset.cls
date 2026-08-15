@@ -15,7 +15,7 @@
 \RequirePackage{mathtools}
 \RequirePackage{amsthm}
 \RequirePackage[english,russian]{babel}
-\RequirePackage[default,varnothing]{fontsetup}
+\RequirePackage[default]{fontsetup}
 \RequirePackage{graphicx}
 \RequirePackage{tcolorbox}
 
