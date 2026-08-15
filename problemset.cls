@@ -35,7 +35,7 @@
 
 \newcommand*{\setdef}[1]{
   \begingroup
-    \def\suchthat{\mathrel{}\middle|\mathrel{}}
+    \def\suchthat{\nonscript\;\middle|\nonscript\;}
     \left\{#1 \right\}
   \endgroup
 }
